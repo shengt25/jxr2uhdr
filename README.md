@@ -52,21 +52,39 @@ cargo build --release -p jxr2uhdr
 ## Usage
 
 ```
-jxr2uhdr --input <INPUT> --output <OUTPUT> [--quality <QUALITY>]
+jxr2uhdr --input <INPUT>... [--output <OUTPUT>] [--quality <QUALITY>]
 
 Options:
-  -i, --input <INPUT>      Input JXR file path
-  -o, --output <OUTPUT>    Output Ultra HDR JPG file path
+  -i, --input <INPUT>...   Input JXR file path(s) or director(ies).
+                           Directories are scanned one level deep for .jxr files (non-recursive).
+  -o, --output <OUTPUT>    Output file path (single file input) or output directory (multiple
+                           inputs or directory input). Defaults to the same directory as each
+                           input file.
   -q, --quality <QUALITY>  Quality of the output base JPEG (0-100) [default: 90]
   -h, --help               Print help
   -V, --version            Print version
 ```
 
-**Example:**
+**Single file:**
 
 ```bash
 jxr2uhdr -i screenshot.jxr -o output.jpg
 jxr2uhdr -i screenshot.jxr -o output.jpg --quality 95
+# --output omitted: saves as screenshot.jpg next to the input
+jxr2uhdr -i screenshot.jxr
+```
+
+**Batch conversion:**
+
+```bash
+# Pass a directory — all .jxr files inside are converted (one level deep)
+jxr2uhdr -i ./screenshots/ -o ./out/
+
+# Pass a directory, output beside each input file
+jxr2uhdr -i ./screenshots/
+
+# Pass multiple files explicitly
+jxr2uhdr -i a.jxr b.jxr c.jxr -o ./out/
 ```
 
 Log verbosity can be controlled via the `RUST_LOG` environment variable:
